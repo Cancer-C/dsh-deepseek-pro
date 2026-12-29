@@ -1,5 +1,11 @@
 # 版本说明（CHANGELOG）
 
+## 1.3.9（2026-12-29，导出会话记录包含图片）
+- 「导出会话」改为导出 **ZIP 包**：会话/<标题>.md + images/<会话>-<序号>.<ext>，Markdown 里用 ![](images/…) 引用图片。
+- DSH 会话的图片从本地附件库读取（~/.dsh/attachments/v1/objects|file-objects|files）；网页会话的图片通过当前 ileId+state 从 DeepSeek CDN 下载原图。
+- 导出会话接口（/session/export）现在返回每条消息的 ttachments（attachmentId/name/mediaType/bytes/kind）。
+- 新增 /api/dsh-deepseek-pro/export/zip 路由与 lib/zip.js（无依赖 zip 写入器，deflate + UTF-8 文件名）。
+- 非图片附件（docx/pdf 等）仍只在 Markdown 里留 [附件: 名称] 标记，不打包。
 ## 1.3.8（2026-12-29，新增「导出会话记录」）
 - 同步面板工具栏新增按钮 **「导出会话」**：把勾选的会话记录导出为一个 Markdown 文件（deepseek-pro-export-<日期>.md），包含网页会话与 DSH 会话。
 - 新增宿主路由 GET /api/dsh-deepseek-pro/session/export?sessionId=：读取 DSH 会话日志，抽取 user/assistant 消息（思考块以【思考过程】标注），过滤系统提示/系统提醒。
