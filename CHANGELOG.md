@@ -1,5 +1,9 @@
 # 版本说明（CHANGELOG）
 
+## 1.3.8（2026-12-29，新增「导出会话记录」）
+- 同步面板工具栏新增按钮 **「导出会话」**：把勾选的会话记录导出为一个 Markdown 文件（deepseek-pro-export-<日期>.md），包含网页会话与 DSH 会话。
+- 新增宿主路由 GET /api/dsh-deepseek-pro/session/export?sessionId=：读取 DSH 会话日志，抽取 user/assistant 消息（思考块以【思考过程】标注），过滤系统提示/系统提醒。
+- 导出格式：每会话 # 标题，每条消息 ## 我 / ## 助手，可读可存档。
 ## 1.3.7（2026-12-26，修复「移动到专属区没反应 / 归属错位」）
 - 根因：DSH 0.3.0 的 workspace registry 会缓存会话 header 的 cwd；跨工作区移动时 attachSession 仍读到旧 cwd（同步区）→ 报 "its cwd resolves to …" → 插件保留磁盘迁移（文件已搬到专属区）但注册表未改，界面看起来「没反应」。
 - 修复：「修复归属」路由新增第一阶段：对注册表里归错的会话（磁盘 header.cwd 已属于另一个已注册工作区）先 detach 旧工作区、再 attach 到 cwd 对应的新工作区。
