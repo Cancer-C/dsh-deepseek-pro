@@ -1,5 +1,10 @@
 # 版本说明（CHANGELOG）
 
+## 1.3.10（2026-12-29，导出慢/卡顿修复）
+- 根因：导出时页面内对**每一个** FILE 片段附件逐个 etch_files 取 state（串行）；一个 274 个附件、373 条消息的会话要等几十秒；随后 host 逐张 CDN 下载图片又无超时（可能无限挂）。
+- 修复：hydrateAttachments 只对**图片**取 state，且 8 并发；host 图片下载 8 并发 + 每个请求 30 秒超时；客户端打包请求 5 分钟超时。
+- 导出过程新增进度提示：正在导出 x/y 个会话… → 正在打包 N 张图片…。
+- 说明：导出过程不调用模型、不消耗 token（只是读写本地文件和 CDN 下载）。
 ## 1.3.9（2026-12-29，导出会话记录包含图片）
 - 「导出会话」改为导出 **ZIP 包**：会话/<标题>.md + images/<会话>-<序号>.<ext>，Markdown 里用 ![](images/…) 引用图片。
 - DSH 会话的图片从本地附件库读取（~/.dsh/attachments/v1/objects|file-objects|files）；网页会话的图片通过当前 ileId+state 从 DeepSeek CDN 下载原图。
